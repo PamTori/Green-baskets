@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Baskets - Fresh Farm Produce | Warri & Effurun, Delta State</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: { colors: { leaf: '#2E7D32', leafdark: '#1B5E20', cream: '#F1F8E9' } } } }
+</script>
+</head>
+
+<body class="bg-cream text-slate-800 font-sans">
+
+
+<!-- ===== NAV ===== -->
+<header class="bg-white shadow sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+    <a href="#" class="font-bold text-xl text-leafdark">🧺Green Baskets</a>
+    <nav class="hidden md:flex gap-6 font-medium">
+      <a href="#shop" class="hover:text-leaf">Shop</a>
+      <a href="#blog" class="hover:text-leaf">Blog</a>
+      <a href="#about" class="hover:text-leaf">About</a>
+    </nav>
+    <div class="flex items-center gap-5">
+      <button onclick="toggleCart()" class="bg-leaf text-white px-4 py-2 rounded-full">🛒Cart(<span id="cartCount">0</span>) - N<span id="cartTotalTop">0</span></button>
+      <button class="md:hidden font-bold" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">☰</button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-t px-4 py-3 flex flex-col gap-3">
+    <a href="#shop">Shop Produce</a><a href="#blog">Blog</a><a href="#about">About Us</a>
+  </div>
+</header>
+
+
+<!-- ===== HERO ===== -->
+<section class="max-w-6xl mx-auto px-4 py-10 text-center">
+  <h1 class="text-4xl md:text-5xl font-bold text-leafdark">Fresh From Warri Farms To Your Door-steps</h1>
+  <p class="mt-3 text-lg text-slate-600">Small Basket N5,000 | Big Basket N15,000 | Same-day delivery in Warri & Effurun if you order before 2pm</p>
+  <div class="mt-5 flex justify-center gap-3 flex-wrap">
+    <a href="#shop" class="bg-leaf text-white px-6 py-3 rounded-full font-bold">Shop Baskets</a>
+    <a href="#blog" class="bg-white border border-leaf text-leafdark px-6 py-3 rounded-full font-bold">Read Blog</a>
+  </div>
+  <p class="mt-3 text-sm text-slate-500">⭐ 4.9 • 1,200+ happy customers • Location: Warri & Effurun, Delta State • Phone: 0802-205-6479</p>
+</section>
+
+<!-- ===== FILTERS ===== -->
+<div id="shop" class="max-w-6xl mx-auto px-4 flex gap-2 flex-wrap justify-center">
+  <button onclick="filterProducts('all')" class="filter-btn bg-leafdark text-white px-4 py-2 rounded-full">All</button>
+  <button onclick="filterProducts('vegetables')" class="filter-btn bg-white border px-4 py-2 rounded-full">Vegetables</button>
+  <button onclick="filterProducts('fruits')" class="filter-btn bg-white border px-4 py-2 rounded-full">Fruits</button>
+  <button onclick="filterProducts('tubers')" class="filter-btn bg-white border px-4 py-2 rounded-full">Tubers & Grains</button>
+</div> 
+
+<!-- ===== PRODUCTS ===== -->
+<section class="max-w-6xl mx-auto px-4 py-8 grid md:grid-cols-3 gap-6">
+  <div class="product bg-white rounded-xl shadow overflow-hidden" data-category="vegetables">
+    <img src="https://i.postimg.cc/g0DhZktF/neha-deshmukh-Co-IJl-CZEjnw-unsplash.jpg" class="w-full h-48 object-cover" alt="Okra">
+    <div class="p-4"><h3 class="font-bold text-lg">Okra Basket</h3><p class="text-sm text-slate-500">Vegetables - Small Basket</p><p class="text-leafdark font-bold text-xl mt-2">N5,000 <span class="text-sm font-normal text-slate-500">/ basket</span></p><button onclick="addToCart('Fresh Ugu + Okra Basket', 5000)" class="mt-3 w-full bg-leaf text-white py-2 rounded-full">Add to Cart</button></div>
+  </div>
+  <div class="product bg-white rounded-xl shadow overflow-hidden" data-category="vegetables">
+    <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600" class="w-full h-48 object-cover" alt="Tomatoes">
+    <div class="p-4"><h3 class="font-bold text-lg">Fresh Tomatoes Big Basket</h3><p class="text-sm text-slate-500">Vegetables - Big Basket</p><p class="text-leafdark font-bold text-xl mt-2">N15,000 <span class="text-sm font-normal text-slate-500">/ basket</span></p><button onclick="addToCart('Fresh Tomatoes Big Basket', 15000)" class="mt-3 w-full bg-leaf text-white py-2 rounded-full">Add to Cart</button></div>
+  </div>
+  <div class="product bg-white rounded-xl shadow overflow-hidden" data-category="fruits">
+    <img src="https://i.postimg.cc/B6Bmt0H1/nataliya-melnychuk-B03l-GNv-Tx-Gs-unsplash.jpg" class="w-full h-48 object-cover" alt="Fruits">
+    <div class="p-4"><h3 class="font-bold text-lg">Mixed Fruits Basket</h3><p class="text-sm text-slate-500">Fruits - Small Basket</p><p class="text-leafdark font-bold text-xl mt-2">N5,000 <span class="text-sm font-normal text-slate-500">/ basket</span></p><button onclick="addToCart('Mixed Fruits Basket', 5000)" class="mt-3 w-full bg-leaf text-white py-2 rounded-full">Add to Cart</button></div>
+  </div>
+  <div class="product bg-white rounded-xl shadow overflow-hidden" data-category="tubers">
+    <img src="https://i.postimg.cc/wBSVwBck/student-lunchbox-D832G4pa0Ic-unsplash.jpg" class="w-full h-48 object-cover" alt="Potato">
+    <div class="p-4"><h3 class="font-bold text-lg">Potato Big Basket</h3><p class="text-sm text-slate-500">Tubers - Big Basket</p><p class="text-leafdark font-bold text-xl mt-2">N15,000 <span class="text-sm font-normal text-slate-500">/ basket</span></p><button onclick="addToCart('Plantain + Yam Big Basket', 15000)" class="mt-3 w-full bg-leaf text-white py-2 rounded-full">Add to Cart</button></div>
+  </div>
+  <div class="product bg-white rounded-xl shadow overflow-hidden" data-category="fruits">
+    <img src="https://i.postimg.cc/CL1cM914/mche-lee-tm-Eqb-S5q-Fm-E-unsplash.jpg" class="w-full h-48 object-cover" alt="Oranges">
+    <div class="p-4"><h3 class="font-bold text-lg">Oranges + Pineapple Basket</h3><p class="text-sm text-slate-500">Fruits - Big Basket</p><p class="text-leafdark font-bold text-xl mt-2">N15,000 <span class="text-sm font-normal text-slate-500">/ basket</span></p><button onclick="addToCart('Oranges + Pineapple Basket', 15000)" class="mt-3 w-full bg-leaf text-white py-2 rounded-full">Add to Cart</button></div>
+  </div>
+  <div class="product bg-white rounded-xl shadow overflow-hidden" data-category="vegetables">
+    <img src="https://i.postimg.cc/cJqgjt26/olga-safronova-A8n-3QFMsa-E-unsplash.jpg" class="w-full h-48 object-cover" alt="Pepper">
+    <div class="p-4"><h3 class="font-bold text-lg">Pepper Basket</h3><p class="text-sm text-slate-500">Vegetables - Small Basket</p><p class="text-leafdark font-bold text-xl mt-2">N5,000 <span class="text-sm font-normal text-slate-500">/ basket</span></p><button onclick="addToCart('Garden Eggs + Pepper Basket', 5000)" class="mt-3 w-full bg-leaf text-white py-2 rounded-full">Add to Cart</button></div>
+  </div>
+</section>
+
+<!-- ===== CART + ORDER FORM ===== -->
+<section class="max-w-6xl mx-auto px-4 pb-10 grid md:grid-cols-2 gap-6">
+  <div class="bg-white rounded-xl shadow p-5">
+    <h2 class="font-bold text-xl text-leafdark">Your Cart</h2>
+    <div id="cartItems" class="mt-3 text-slate-500">Your cart is empty. Add a basket above.</div>
+    <p class="mt-4 font-bold text-lg">Total: N<span id="cartTotal">0</span></p>
+    <button onclick="clearCart()" class="mt-2 text-sm text-red-600 underline">Clear Cart</button>
+  </div>
+  <div class="bg-white rounded-xl shadow p-5">
+    <h2 class="font-bold text-xl text-leafdark">Order Form</h2>
+    <form onsubmit="placeOrder(event)" class="mt-3 flex flex-col gap-3">
+      <input id="custName" required placeholder="Your Full Name" class="border p-3 rounded-lg">
+      <input id="custPhone" required placeholder="Phone e.g. 0803..." class="border p-3 rounded-lg">
+      <input id="custLocation" required placeholder="Delivery Location e.g. Warri, Effurun, Enerhen, Jakpa" class="border p-3 rounded-lg">
+      <textarea id="custNote" placeholder="Any note? e.g. Call me on arrival" class="border p-3 rounded-lg"></textarea>
+      <button class="bg-leafdark text-white py-3 rounded-full font-bold">Place Order - Pay on Delivery</button>
+    </form>
+    <div id="orderMessage" class="mt-3 hidden bg-cream border border-leaf p-4 rounded-lg text-leafdark font-medium"></div>
+  </div>
+</section>
+
+<!-- ===== BLOG ===== -->
+<section id="blog" class="max-w-6xl mx-auto px-4 pb-10">
+  <h2 class="text-2xl font-bold text-leafdark text-center">From Our Farm Blog</h2>
+  <div class="grid md:grid-cols-3 gap-6 mt-6">
+    <article class="bg-white rounded-xl shadow overflow-hidden cursor-pointer" onclick="openPost(1)">
+      <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600" class="w-full h-40 object-cover" alt="Farm">
+      <div class="p-4"><p class="text-xs text-leaf">Nov 25, 2026 - Farming Tips</p><h3 class="font-bold mt-1">How To Keep Ugu Fresh For 5 Days</h3><p class="text-sm text-slate-500 mt-1">Simple Warri market woman method...</p><p class="text-leaf font-bold mt-2">Read More</p></div>
+    </article>
+    <article class="bg-white rounded-xl shadow overflow-hidden cursor-pointer" onclick="openPost(2)">
+      <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=600" class="w-full h-40 object-cover" alt="Tomatoes">
+      <div class="p-4"><p class="text-xs text-leaf">Nov 20, 2026 - Prices</p><h3 class="font-bold mt-1">Why Tomato Price Dey Go Up In Warri?</h3><p class="text-sm text-slate-500 mt-1">Rain, transport and season...</p><p class="text-leaf font-bold mt-2">Read More</p></div>
+    </article>
+    <article class="bg-white rounded-xl shadow overflow-hidden cursor-pointer" onclick="openPost(3)">
+      <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=600" class="w-full h-40 object-cover" alt="Fruits">
+      <div class="p-4"><p class="text-xs text-leaf">Oct 11, 2026 - Health</p><h3 class="font-bold mt-1">5 Fruits That Would Boost Your Energy</h3><p class="text-sm text-slate-500 mt-1">Orange, pineapple, banana...</p><p class="text-leaf font-bold mt-2">Read More</p></div>
+    </article>
+  </div>
+  <div id="singlePost" class="hidden mt-6 bg-white rounded-xl shadow p-6">
+    <button onclick="document.getElementById('singlePost').classList.add('hidden')" class="text-sm underline">Close Post</button>
+    <h3 id="postTitle" class="font-bold text-xl mt-2 text-leafdark"></h3>
+    <p id="postBody" class="mt-2 text-slate-600 leading-relaxed"></p>
+  </div>
+</section>
+
+<!-- ===== ABOUT + FOOTER ===== -->
+<section id="about" class="bg-leafdark text-white py-10">
+  <div class="max-w-6xl mx-auto px-4 text-center">
+    <h2 class="text-2xl font-bold">About Green Baskets</h2>
+    <p class="mt-2 text-green-100 max-w-2xl mx-auto">We are farmers and market women from Warri & Effurun, Delta State. We pack fresh produce every morning and deliver same day. No stress, no old stock. Just fresh baskets.</p>
+    <p class="mt-4 font-bold">Green Baskets - Warri & Effurun, Delta State - 2026</p>
+  </div>
+</section>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+let cart = [];
+function addToCart(name, price){
+  let found = cart.find(item => item.name === name);
+  if(found){ found.qty++; } else { cart.push({name:name, price:price, qty:1}); }
+  updateCart();
+  alert(name + " added to cart!");
+}
+function updateCart(){
+  let count = 0; let total = 0; let html = "";
+  cart.forEach((item, index) => {
+    count += item.qty; total += item.price * item.qty;
+    html += `<div class="flex justify-between items-center border-b py-2"><div><p class="font-medium">${item.name}</p><p class="text-sm text-slate-500">N${item.price} x ${item.qty}</p></div><div class="flex gap-2 items-center"><button onclick="changeQty(${index}, -1)" class="bg-slate-200 px-2 rounded">-</button><span>${item.qty}</span><button onclick="changeQty(${index}, 1)" class="bg-slate-200 px-2 rounded">+</button><button onclick="removeItem(${index})" class="text-red-600 text-sm ml-1">Remove</button></div></div>`;
+  });
+  if(cart.length===0) html = "Your cart is empty. Add a basket above.";
+  document.getElementById('cartItems').innerHTML = html;
+  document.getElementById('cartCount').innerText = count;
+  document.getElementById('cartTotal').innerText = total.toLocaleString();
+  document.getElementById('cartTotalTop').innerText = total.toLocaleString();
+}
+function changeQty(index, change){
+  cart[index].qty += change;
+  if(cart[index].qty <= 0) cart.splice(index, 1);
+  updateCart();
+}
+function removeItem(index){ cart.splice(index, 1); updateCart(); }
+function clearCart(){ cart = []; updateCart(); }
+function toggleCart(){ document.getElementById('cartItems').scrollIntoView({behavior:'smooth'}); }
+function filterProducts(cat){
+  document.querySelectorAll('.product').forEach(p => {
+    if(cat === 'all' || p.dataset.category === cat){ p.style.display = 'block'; } else { p.style.display = 'none'; }
+  });
+}
+function placeOrder(e){
+  e.preventDefault();
+  if(cart.length===0){ alert("Your cart is empty. Add basket first."); return; }
+  let name = document.getElementById('custName').value;
+  let phone = document.getElementById('custPhone').value;
+  let loc = document.getElementById('custLocation').value;
+  let total = document.getElementById('cartTotal').innerText;
+  let msg = document.getElementById('orderMessage');
+  msg.classList.remove('hidden');
+  msg.innerHTML = `Thank you ${name}! Your order of N${total} has been received. We will call ${phone} and deliver to ${loc}, Warri & Effurun. Pay on delivery. Green Baskets will call you soon, Thanks for trusting us!`;
+  cart = []; updateCart();
+}
+const posts = {
+  1: {title:"How To Keep Ugu Fresh For 5 Days", body:"For Warri women, the secret na: No wash am before you store am. Wrap am with newspaper, put for nylon, keep for fridge. When you want cook, na that time you wash. If you wash early, e go spoil quick. This method dey keep am green for 5 days."},
+  2: {title:"Why Tomato Price Dey Go Up In Warri?", body:"For rainy season, road from farm to Warri go bad, transport go high. Farmers dey lose many tomatoes for road. That na why our Big Basket N15,000 dey help - we buy plenty at once, we share cost. Buy big basket, it is cheaper."},
+  3: {title:"5 Fruits Wey Go Boost Your Energy", body:"Orange, pineapple, banana, mango and pawpaw. If you eat one every morning, you would feel strong. Our Mixed Fruits Basket N5,000 include all these inside. Fresh, sweet, and cheap at Green Baskets, Effurun and Warri."}
+};
+function openPost(id){
+  document.getElementById('singlePost').classList.remove('hidden');
+  document.getElementById('postTitle').innerText = posts[id].title;
+  document.getElementById('postBody').innerText = posts[id].body;
+  document.getElementById('singlePost').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
